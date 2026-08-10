@@ -27,7 +27,7 @@ function App() {
 
 
   // ===============================
-  // FETCH PROJECTS FROM BACKEND
+  // FETCH PROJECTS FROM LIVE BACKEND
   // ===============================
 
   useEffect(() => {
@@ -37,7 +37,7 @@ function App() {
       try {
 
         const response = await fetch(
-          "http://localhost:5000/api/projects"
+          "https://myportfolio-backend-wios.onrender.com/api/projects"
         );
 
         if (!response.ok) {
@@ -100,7 +100,7 @@ function App() {
     try {
 
       const response = await fetch(
-        "http://localhost:5000/api/messages",
+        "https://myportfolio-backend-wios.onrender.com/api/messages",
         {
           method: "POST",
 
@@ -378,6 +378,9 @@ function App() {
 
         <div className="projects-container">
 
+
+          {/* LOADING */}
+
           {loading && (
 
             <p className="project-message">
@@ -387,6 +390,8 @@ function App() {
           )}
 
 
+          {/* ERROR */}
+
           {error && (
 
             <p className="project-message error-message">
@@ -395,6 +400,8 @@ function App() {
 
           )}
 
+
+          {/* NO PROJECTS */}
 
           {!loading &&
             !error &&
@@ -406,6 +413,8 @@ function App() {
 
             )}
 
+
+          {/* PROJECTS FROM MONGODB ATLAS */}
 
           {!loading &&
             !error &&
