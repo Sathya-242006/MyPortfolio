@@ -4,10 +4,6 @@ const Message = require("../models/message");
 const router = express.Router();
 
 
-// ===============================
-// CREATE MESSAGE
-// ===============================
-
 router.post("/", async (req, res) => {
   try {
     const { name, email, message } = req.body;
