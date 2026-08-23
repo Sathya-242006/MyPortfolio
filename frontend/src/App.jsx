@@ -3,18 +3,9 @@ import "./App.css";
 
 function App() {
 
-  // ===============================
-  // PROJECT STATE
-  // ===============================
-
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-
-  // ===============================
-  // CONTACT FORM STATE
-  // ===============================
 
   const [formData, setFormData] = useState({
     name: "",
@@ -24,11 +15,6 @@ function App() {
 
   const [formStatus, setFormStatus] = useState("");
   const [submitting, setSubmitting] = useState(false);
-
-
-  // ===============================
-  // FETCH PROJECTS FROM LIVE BACKEND
-  // ===============================
 
   useEffect(() => {
 
@@ -69,11 +55,6 @@ function App() {
 
   }, []);
 
-
-  // ===============================
-  // HANDLE FORM INPUT
-  // ===============================
-
   const handleChange = (e) => {
 
     const { name, value } = e.target;
@@ -84,11 +65,6 @@ function App() {
     });
 
   };
-
-
-  // ===============================
-  // HANDLE CONTACT FORM SUBMIT
-  // ===============================
 
   const handleSubmit = async (e) => {
 
@@ -151,19 +127,10 @@ function App() {
 
   };
 
-
-  // ===============================
-  // UI
-  // ===============================
-
   return (
 
     <div className="portfolio">
-
-
-      {/* ================= NAVBAR ================= */}
-
-      <nav className="navbar">
+<nav className="navbar">
 
         <div className="logo">
           MyPortfolio
@@ -194,11 +161,7 @@ function App() {
         </div>
 
       </nav>
-
-
-      {/* ================= HERO SECTION ================= */}
-
-      <section
+<section
         id="home"
         className="hero"
       >
@@ -223,11 +186,7 @@ function App() {
             Machine Learning. I build responsive web applications and
             intelligent solutions that solve real-world problems.
           </p>
-
-
-          {/* HERO BUTTONS */}
-
-          <div className="hero-buttons">
+<div className="hero-buttons">
 
             <a
               href="#projects"
@@ -244,11 +203,7 @@ function App() {
             </a>
 
           </div>
-
-
-          {/* SOCIAL BUTTONS */}
-
-          <div className="social-links">
+<div className="social-links">
 
             <a
               href="https://www.linkedin.com/in/sathya-priyab"
@@ -273,11 +228,7 @@ function App() {
         </div>
 
       </section>
-
-
-      {/* ================= ABOUT SECTION ================= */}
-
-      <section
+<section
         id="about"
         className="section"
       >
@@ -297,11 +248,7 @@ function App() {
         </p>
 
       </section>
-
-
-      {/* ================= SKILLS SECTION ================= */}
-
-      <section
+<section
         id="skills"
         className="section skills-section"
       >
@@ -363,11 +310,7 @@ function App() {
         </div>
 
       </section>
-
-
-      {/* ================= PROJECTS SECTION ================= */}
-
-      <section
+<section
         id="projects"
         className="section"
       >
@@ -377,33 +320,21 @@ function App() {
         </h2>
 
         <div className="projects-container">
-
-
-          {/* LOADING */}
-
-          {loading && (
+{loading && (
 
             <p className="project-message">
               Loading projects...
             </p>
 
           )}
-
-
-          {/* ERROR */}
-
-          {error && (
+{error && (
 
             <p className="project-message error-message">
               {error}
             </p>
 
           )}
-
-
-          {/* NO PROJECTS */}
-
-          {!loading &&
+{!loading &&
             !error &&
             projects.length === 0 && (
 
@@ -412,11 +343,7 @@ function App() {
               </p>
 
             )}
-
-
-          {/* PROJECTS FROM MONGODB ATLAS */}
-
-          {!loading &&
+{!loading &&
             !error &&
             projects.map((project) => (
 
@@ -432,11 +359,7 @@ function App() {
                 <p>
                   {project.description}
                 </p>
-
-
-                {/* TECHNOLOGIES */}
-
-                <div className="tech-stack">
+<div className="tech-stack">
 
                   {project.technologies &&
                     project.technologies.map(
@@ -450,11 +373,7 @@ function App() {
                     )}
 
                 </div>
-
-
-                {/* PROJECT LINKS */}
-
-                <div className="project-links">
+<div className="project-links">
 
                   {project.githubLink && (
 
@@ -489,11 +408,7 @@ function App() {
         </div>
 
       </section>
-
-
-      {/* ================= CONTACT SECTION ================= */}
-
-      <section
+<section
         id="contact"
         className="section contact-section"
       >
@@ -558,11 +473,7 @@ function App() {
         </form>
 
       </section>
-
-
-      {/* ================= FOOTER ================= */}
-
-      <footer className="footer">
+<footer className="footer">
 
         <p>
           © 2026 SATHYA PRIYA B. All Rights Reserved.
